@@ -1,0 +1,71 @@
+A powerful way to control the clients is by using the RPC facilities in this framework to call remote functions defined on the client. This is done by invoking functions with names matching specific patterns on the server, which are in turn translated to additional messages to the client and client-side calls.
+
+All these methods work with actual functions exported by the game to the scripting environment. Thus it is possible to call virtually any function (with serializable arguments) in this manner. If the game defines a function `SetWeatherTypeNow`, the server can very easily call this function for a specific player:
+```lua
+SetWeatherTypeNowForPlayer(playerid, "sunny")
+```
+Or it can be called for all players:
+```lua
+SetWeatherTypeNowForAll("sunny")
+```
+There are specific metamethods on `_ENV` that check if a function matches a specific pattern, and produce a function that has the specific effect of the pattern. The pattern is usually a simple suffix, which are described in the next section.
+
+### Server-side suffixes
+
+#### `ForPlayer`
+
+The first parameter is an identifier of a player. This sends a message to the player, instructing the game to call the base function with the remaining arguments. The client then executes the function, sending back the result (or error) to the server. In the meantime, the execution of the coroutine on the server is paused, and it is resumed when the result of the call arrives. Therefore, this function can be used to check that the call was successful, or to retrieve any information from the player, at the cost of waiting a bit for the result (this is asynchronous in all cases however).
+
+#### `ForPlayerNoWait`
+
+Like `ForPlayer`, but continues immediately and does not wait for any result.
+
+#### `ForAll`
+
+Executes the function on all clients. Does not wait for any of them.
+
+#### `ForGroup`
+
+Like `ForPlayerNoWait`, but the first argument is a collection that specifies the players that should receive the call. It can be either a table, in which case it is iterated with `ipairs`, or an iterator function.
+
+#### `ForOwner`
+
+This assumes that the first argument is the server id of an entity. It looks for the owner of the entity, then obtains the network id of the entity and sends it to the player, appending `NetworkedArgument` to the base function name. This function waits for the result like `ForPlayer`.
+
+#### `ForOwnerNoWait`
+
+Like `ForOwner`, but does not wait for the result, akin to `ForPlayerNoWait`.
+
+### Client-side suffixes
+
+These suffixes are intended to be used by the RPC mechanism and are not available for normal calls.
+
+#### `NetworkedArgument`
+
+Assumes the first argument is a network id of an entity, in which case it is translated to the local id and handled to the base function.
+
+#### `NetworkedResult`
+
+Assumes the first returned value is a local id of an entity, in which case it is translated to the network id and returned.
+
+#### `ThisFrame`
+
+This suffix is a bit special, in that it is its absence instead of presence that is checked. In that case, `ThisFrame` is appended to the base function name, and if that function exists, it is registered to be called on each following frame, unless another call to the same function stops it.
+
+The first argument to this function toggles or affects the effect. If boolean is specified, the effect is turned on for `true` and turned off for `false`. If an integer is specified, it represents the timeout for the effect, after which it is stopped.
+
+#### `AtIndex`
+
+Similarly, looks for a function with `ThisFrame` appended to the name, but uses a key/index as the first argument to identify the effect. Thus multiple effects using the same function can be executing at the same time and controlled with their respective keys. This can be viewed as an extension of the behaviour without `AtIndex`, in that the key is the function itself.
+
+#### `SwapFirstTwoArguments`
+
+Permutes the first two arguments, whatever their values may be. The remaining arguments are unaffected.
+
+### Combining suffixes
+
+Any combination of the suffixes can be used to specify the call, like in this case:
+```lua
+SoundVehicleHornSwapFirstTwoArgumentsForOwner(vehicleid, 1000)
+```
+This instructs the owner of the vehicle to first execute `SoundVehicleHornSwapFirstTwoArgumentsNetworkedArgument(networkid, 1000)`, which in turn calls `SoundVehicleHornSwapFirstTwoArguments(localid, 1000)`. This rotates the arguments, resulting in `SoundVehicleHorn(1000, localid)`. Assuming `SoundVehicleHornThisFrame` exists, it is then called on the vehicle for 1 second.
