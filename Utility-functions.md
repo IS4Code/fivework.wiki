@@ -33,7 +33,7 @@ All client-side functions are also callable from the server via the RPC mechanis
 #### `GetStringEntry(text)`
 
 If `text` is a string, registers a GXT entry (via `AddTextEntry`) for `text` with a unique label corresponding to `text` and returns the label.
-Otherwise, if `text` is a table, treats its contents as individual labels and concatenates the result (with `text.sep` as the separator), returning a label that would correspond to the result. For example `{'STRING', 'STRING', sep=","}` will result in a label for `~a~,~a~,~a~`.
+Otherwise, if `text` is a table, treats its contents as individual labels and concatenates the result (with `text.sep` as the separator), returning a label that would correspond to the result. For example `{'STRING', 'STRING', sep=","}` will result in a label for `~a~,~a~`.
 
 #### Declarative text commands
 
