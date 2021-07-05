@@ -69,7 +69,7 @@ ThefeedPostTicker(text, data, ...)
 
 Calls the corresponding `BeginTextCommand…(GetStringEntry(text))` and `EndTextCommand…(...)` functions, based on the function name.
 
-`data` has a specific structure that affects which functions are called between the enclosing commands. It is a table either storing other tables with the specific fields, or storing the fields directly. Any field name except `Components` is called used as `SetText…`. If the field value is a table, it is unpacked and used as the arguments (otherwise it is used as the single argument to the function).
+`data` has a specific structure that affects which functions are called between the enclosing commands. It is a table either storing other tables with the specific fields, or storing the fields directly. Any field name except `Components` is called as `SetText…`. If the field value is a table, it is unpacked and used as the arguments (otherwise it is used as the single argument to the function).
 
 The `Components` field should contain a sequence of values specifying additional substituted values (for `~a~` in `text`). The substitution function depends on the type of the value (or the first element of the table): it is `AddTextComponentInteger` or `AddTextComponentFormattedInteger` for integers, `AddTextComponentFloat` for floats, and `AddTextComponentSubstringPlayerName` for other primitive values. If the value is a table with a single key, `AddTextComponentSubstring…` is called with the key appended, and the value as its arguments.
 
@@ -94,3 +94,32 @@ AddTextComponentSubstringPlayerName("str")
 AddTextComponentSubstringWebsite("web")
 EndTextCommandDisplayText(x, y)
 ```
+
+#### `LoadModel(hash [, timeout])`
+
+Asynchronously attempts to load the model, up to `timeout` milliseconds. Returns `true` on success.
+
+#### `LoadCollisionAroundEntity(entity, x, y, z [, timeout])`
+
+Asynchronously attempts to load collision around an entity located at position `x, y, z`, up to `timeout` milliseconds. Returns `true` on success.
+
+#### `GetPlayerFromPed(ped)`
+
+Returns the player id that controls the ped.
+
+#### Entity enumerators
+
+```lua
+function EnumerateAllObjects()
+function EnumerateAllPeds()
+function EnumerateVehicles()
+function EnumeratePickups()
+function EnumeratePeds() -- without player peds
+function EnumerateObjects() -- without attached objects
+```
+
+Returns an iterator that goes through various entities.
+
+#### `FindNearestEntity(pos, iterator [, maxdist])`
+
+Finds the closest entity to `pos` in the iterator. Only entities up to `maxdist` are included. Returns the entity together with the distance to `pos`.
