@@ -20,7 +20,7 @@ Called when a player becomes known to the network.
 
 Called when a player disconnects.
 
-#### `OnIncomingConnection(playerid)`
+#### `OnIncomingConnection(playerid, name, setKickReason, deferrals)`
 
 Called when a player first connects to the server. Use `return false` to kill the connection.
 
