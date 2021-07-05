@@ -30,6 +30,10 @@ TriggerClientEvent('chat:addMessage', 10, {color = {0, 0, 255}, multiline = fals
 
 All client-side functions are also callable from the server via the RPC mechanism.
 
+#### `GetStringHash(text)`
+
+Returns a `GetHashKey`-based hash of `text` without character-based collisions of the original function. Uppercase and lowercase letters are differentiated, and consecutive spaces are not treated as one.
+
 #### `GetStringEntry(text)`
 
 If `text` is a string, registers a GXT entry (via `AddTextEntry`) for `text` with a unique label corresponding to `text` and returns the label.
