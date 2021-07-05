@@ -1,0 +1,61 @@
+See [FiveM Docs](https://docs.fivem.net/docs/scripting-reference/events/server-events/) for description of standard events.
+
+#### `OnEntityCreated(entityid)`
+
+Called when an entity is created.
+
+#### `OnEntityCreating(entityid)`
+
+Called during the creation of an entity. Use `return false` to cancel it.
+
+#### `OnResourceStart(name)`
+
+Called when a resource is started.
+
+#### `OnPlayerConnect(playerid)`
+
+Called when a player becomes known to the network.
+
+#### `OnPlayerDisconnect(playerid, reason)`
+
+Called when a player disconnects.
+
+#### `OnIncomingConnection(playerid)`
+
+Called when a player first connects to the server. Use `return false` to kill the connection.
+
+#### `OnPlayerEnterVehicle(playerid, vehicleid, seat, networkid, localid, modelkey, ...)`
+
+Called after a player finishes entering a vehicle. Requires `baseevents`.
+
+#### `OnPlayerExitVehicle(playerid, vehicleid, seat, networkid, localid, modelkey, ...)`
+
+Called after a player finishes exiting a vehicle. Requires `baseevents`.
+
+#### `OnPlayerInit(playerid)`
+
+Called when a player finishes loading the script.
+
+#### `OnPlayerSpawn(playerid)`
+
+Called when a player spawns.
+
+#### `OnGameEvent(playerid, name, ...)`
+
+Called when a specific game-related event occurs for the player. See [here](https://docs.fivem.net/docs/game-references/game-events/) for a list of events.
+
+#### `OnPlayerDeath(playerid, reason, killerid, killerpos, data)`
+
+Called when a player is killed or dies for another reason.
+
+#### `OnPlayerText(playerid, message)`
+
+Called when a player types a message into the chat (requires a chat resource). Use `return false` to stop the message from propagating.
+
+#### `OnPlayerKeyStateChange(playerid, pressed, released)`
+
+Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` is the key was pressed/released in a frame.
+
+#### `OnPlayerUpdate(playerid, updates)`
+
+Monitors the change of the result of a specific function. First, `FW_RegisterUpdate(fname, ...)` must be called to register a specific function with the name `fname` to be called on every frame. If the result of the function changes from the previous value, the event is triggered. `updates` is a table with table keys and table values; each key contains prior arguments to `FW_RegisterUpdate` (beginning with the function name), while the value contains the new result and the old result of the function, in this order.
