@@ -40,6 +40,17 @@ Like `ForOwner`, but does not wait for the result, akin to `ForPlayerNoWait`.
 
 These suffixes are intended to be used by the RPC mechanism and are not available for normal calls.
 
+#### `DoScript(script, ...)`
+
+Not a suffix but an actual function, available only via RPC. Parses `script` and executes it, passing any arguments to it. The script is executed in a special protected environment, with the following characteristics:
+
+* Other RPC-specific functions and suffixes are available.
+* `_G` can be always used to access the outside environment.
+* `rawget`, `rawset`, and `debug` are not directly available.
+* Redefining any variable existing in the outside environment results in an error.
+
+The values returned from the script are the result of this function.
+
 #### <code>NetworkIdIn<i>&lt;n&gt;</i></code>
 
 Assumes the *n*-th argument is a network id of an entity, in which case it is translated to the local id and handled to the base function.
