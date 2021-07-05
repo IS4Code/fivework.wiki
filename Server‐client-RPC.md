@@ -12,6 +12,8 @@ There are specific metamethods on `_ENV` that check if a function matches a spec
 
 ### Server-side suffixes
 
+These suffixes transform the function on the server, before any actual code is executed on the client.
+
 #### `ForPlayer`
 
 The first parameter is an identifier of a player. This sends a message to the player, instructing the game to call the base function with the remaining arguments. The client then executes the function, sending back the result (or error) to the server. In the meantime, the execution of the coroutine on the server is paused, and it is resumed when the result of the call arrives. Therefore, this function can be used to check that the call was successful, or to retrieve any information from the player, at the cost of waiting a bit for the result (this is asynchronous in all cases however).
@@ -38,18 +40,18 @@ Like `ForOwner`, but does not wait for the result, akin to `ForPlayerNoWait`.
 
 ### Client-side suffixes
 
-These suffixes are intended to be used by the RPC mechanism and are not available for normal calls.
+These suffixes are visible only via the RPC mechanism and cannot be called from normal client-side scripts.
 
 #### `DoScript(script, ...)`
 
-Not a suffix but an actual function, available only via RPC. Parses `script` and executes it, passing any arguments to it. The script is executed in a special protected environment, with the following characteristics:
+Not a suffix but an actual function. Parses `script` and executes it, passing any arguments to it. The script is executed in a special protected environment, with the following characteristics:
 
-* Other RPC-specific functions and suffixes are available.
-* `_G` can be always used to access the outside environment.
-* `rawget`, `rawset`, and `debug` are not directly available.
-* Redefining any variable existing in the outside environment results in an error.
+* Other RPC-specific functions and suffixes are available, unlike normal client-side scripts.
+* `_G` can be always used to access the external (normal) environment.
+* Accessing global variables also searches in `_G`, with the exception of `rawget`, `rawset`, and `debug`.
+* Setting a global variable that already exist in the external environment results in an error.
 
-The values returned from the script are the result of this function.
+The result of this function are the values returned from the script.
 
 #### <code>NetworkIdIn<i>&lt;n&gt;</i></code>
 
@@ -83,4 +85,4 @@ Any combination of the suffixes can be used to specify the call, like in this ca
 ```lua
 SoundVehicleHornShiftIn2ForOwner(vehicleid, 1000)
 ```
-This instructs the owner of the vehicle to first execute `SoundVehicleHornShiftIn2NetworkIdIn1(networkid, 1000)`, which in turn calls `SoundVehicleHornShiftIn2(localid, 1000)`. This shifts the arguments, resulting in `SoundVehicleHorn(1000, localid)`. Assuming `SoundVehicleHornThisFrame` exists, it is then called on the vehicle for 1 second.
+This instructs the owner of the vehicle to first execute `SoundVehicleHornShiftIn2NetworkIdIn1(networkid, 1000)`, which in turn calls `SoundVehicleHornShiftIn2(localid, 1000)`. This shifts the arguments, resulting in `SoundVehicleHorn(1000, localid)`. Assuming `SoundVehicleHornThisFrame` exists, it is then called on the vehicle each consecutive frame for 1 second.
