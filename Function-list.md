@@ -26,6 +26,26 @@ SendClientMessage(10, {0, 0, 255}, {"A", "B", multiline = false})
 TriggerClientEvent('chat:addMessage', 10, {color = {0, 0, 255}, multiline = false, args = {"A", "B"}})
 ```
 
+#### `PlayerIdentifiers(playerid)`
+
+Returns an iterator that lists all the player's string identifiers in the form `type, value`.
+
+#### `SaveResourceData(name, file, ...)`
+
+Stores the arguments in a JSON-based format in path `file` for resource `name`.
+
+#### `LoadResourceData(name, file)`
+
+Loads the data back from `file`.
+
+#### `SaveScriptData(file, ...)`
+
+Like `SaveResourceData`, but uses the current resource.
+
+#### `LoadScriptData(file)`
+
+Like `LoadResourceData`, but uses the current resource.
+
 ### Client-side functions
 
 All client-side functions are also callable from the server via the RPC mechanism.
@@ -74,19 +94,3 @@ AddTextComponentSubstringPlayerName("str")
 AddTextComponentSubstringWebsite("web")
 EndTextCommandDisplayText(x, y)
 ```
-
-#### `SaveResourceData(name, file, ...)`
-
-Stores the arguments in a JSON-based format in path `file` for resource `name`.
-
-#### `LoadResourceData(name, file)`
-
-Loads the data back from `file`.
-
-#### `SaveScriptData(file, ...)`
-
-Like `SaveResourceData`, but uses the current resource.
-
-#### `LoadScriptData(file)`
-
-Like `LoadResourceData`, but uses the current resource.
