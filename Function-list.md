@@ -74,3 +74,19 @@ AddTextComponentSubstringPlayerName("str")
 AddTextComponentSubstringWebsite("web")
 EndTextCommandDisplayText(x, y)
 ```
+
+#### `SaveResourceData(name, file, ...)`
+
+Stores the arguments in a JSON-based format in path `file` for resource `name`.
+
+#### `LoadResourceData(name, file)`
+
+Loads the data back from `file`.
+
+#### `SaveScriptData(file, ...)`
+
+Like `SaveResourceData`, but uses the current resource.
+
+#### `LoadScriptData(file)`
+
+Like `LoadResourceData`, but uses the current resource.
