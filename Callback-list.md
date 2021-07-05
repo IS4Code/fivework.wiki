@@ -59,3 +59,11 @@ Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pres
 #### `OnPlayerUpdate(playerid, updates)`
 
 Monitors the change of the result of a specific function. First, `FW_RegisterUpdate(fname, ...)` must be called to register a specific function with the name `fname` to be called on every frame. If the result of the function changes from the previous value, the event is triggered. `updates` is a table with table keys and table values; each key contains prior arguments to `FW_RegisterUpdate` (beginning with the function name), while the value contains the new result and the old result of the function, in this order.
+
+#### `OnPlayerReceivedCommand(playerid, rawCommand, ...)`
+
+Called when a player executes a command that has been registered via the `cmd` table. Returning `false` stops the command from executing.
+
+#### `OnPlayerPerformedCommand(playerid, rawCommand, ...)`
+
+Called after a player finishes executing a command that has been registered via the `cmd` table. Additional arguments are values returned from the command handler itself.
