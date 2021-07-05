@@ -52,7 +52,7 @@ All client-side functions are also callable from the server via the RPC mechanis
 
 #### `GetStringHash(text)`
 
-Returns a `GetHashKey`-based hash of `text` without character-based collisions of the original function. Uppercase and lowercase letters are differentiated, and consecutive spaces are not treated as one.
+Returns a `GetHashKey`-based hash of `text` without character-based collisions that affect the original function. Uppercase and lowercase letters are differentiated, and consecutive spaces are not treated as one.
 
 #### `GetStringEntry(text)`
 
