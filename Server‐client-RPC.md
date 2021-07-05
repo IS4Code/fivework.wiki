@@ -30,7 +30,7 @@ Like `ForPlayerNoWait`, but the first argument is a collection that specifies th
 
 #### `ForOwner`
 
-This assumes that the first argument is the server id of an entity. It looks for the owner of the entity, then obtains the network id of the entity and sends it to the player, appending `NetworkedArgument` to the base function name. This function waits for the result like `ForPlayer`.
+This assumes that the first argument is the server id of an entity. It looks for the owner of the entity, then obtains the network id of the entity and sends it to the player, appending `NetworkIdIn1` to the base function name. This function waits for the result like `ForPlayer`.
 
 #### `ForOwnerNoWait`
 
@@ -40,13 +40,21 @@ Like `ForOwner`, but does not wait for the result, akin to `ForPlayerNoWait`.
 
 These suffixes are intended to be used by the RPC mechanism and are not available for normal calls.
 
-#### `NetworkedArgument`
+#### <code>NetworkIdIn<i>&lt;n&gt;</i></code>
 
-Assumes the first argument is a network id of an entity, in which case it is translated to the local id and handled to the base function.
+Assumes the *n*-th argument is a network id of an entity, in which case it is translated to the local id and handled to the base function.
 
-#### `NetworkedResult`
+#### <code>NetworkIdOut<i>&lt;n&gt;</i></code>
 
-Assumes the first returned value is a local id of an entity, in which case it is translated to the network id and returned.
+Assumes the *n*-th returned value is a local id of an entity, in which case it is translated to the network id and returned.
+
+#### <code>ShiftIn<i>&lt;n&gt;</i></code>
+
+Relocates the *n*-th argument to the first position, moving all the other arguments in-between to fill its place, before calling the base function.
+
+#### <code>ShiftOut<i>&lt;n&gt;</i></code>
+
+Relocates the *n*-th returned value to the first position, moving all the other results in-between to fill its place, before returning.
 
 #### `ThisFrame`
 
@@ -58,14 +66,10 @@ The first argument to this function toggles or affects the effect. If boolean is
 
 Similarly, looks for a function with `ThisFrame` appended to the name, but uses a key/index as the first argument to identify the effect. Thus multiple effects using the same function can be executing at the same time and controlled with their respective keys. This can be viewed as an extension of the behaviour without `AtIndex`, in that the key is the function itself.
 
-#### `SwapFirstTwoArguments`
-
-Permutes the first two arguments, whatever their values may be. The remaining arguments are unaffected.
-
 ### Combining suffixes
 
 Any combination of the suffixes can be used to specify the call, like in this case:
 ```lua
-SoundVehicleHornSwapFirstTwoArgumentsForOwner(vehicleid, 1000)
+SoundVehicleHornShiftIn2ForOwner(vehicleid, 1000)
 ```
-This instructs the owner of the vehicle to first execute `SoundVehicleHornSwapFirstTwoArgumentsNetworkedArgument(networkid, 1000)`, which in turn calls `SoundVehicleHornSwapFirstTwoArguments(localid, 1000)`. This rotates the arguments, resulting in `SoundVehicleHorn(1000, localid)`. Assuming `SoundVehicleHornThisFrame` exists, it is then called on the vehicle for 1 second.
+This instructs the owner of the vehicle to first execute `SoundVehicleHornShiftIn2NetworkIdIn1(networkid, 1000)`, which in turn calls `SoundVehicleHornShiftIn2(localid, 1000)`. This shifts the arguments, resulting in `SoundVehicleHorn(1000, localid)`. Assuming `SoundVehicleHornThisFrame` exists, it is then called on the vehicle for 1 second.
