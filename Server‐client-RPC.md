@@ -75,9 +75,17 @@ This suffix is a bit special, in that it is its absence instead of presence that
 
 The first argument to this function toggles or affects the effect. If boolean is specified, the effect is turned on for `true` and turned off for `false`. If an integer is specified, it represents the timeout for the effect, after which it is stopped.
 
-#### `AtIndex`
+#### `Named`
 
 Similarly, looks for a function with `ThisFrame` appended to the name, but uses a key/index as the first argument to identify the effect. Thus multiple effects using the same function can be executing at the same time and controlled with their respective keys. This can be viewed as an extension of the behaviour without `AtIndex`, in that the key is the function itself.
+
+#### `EachFrame`
+
+Same usage as with `ThisFrame`, but it is a normal suffix and it also permits the base function without `ThisFrame` at the end.
+
+#### `EachFrameNamed`
+
+A combination of the previous two, looks for the same functions but allows specifying the key.
 
 ### Combining suffixes
 
