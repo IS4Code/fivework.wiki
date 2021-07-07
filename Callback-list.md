@@ -66,4 +66,4 @@ Called when a player executes a command that has been registered via the `cmd` t
 
 #### `OnPlayerPerformedCommand(playerid, rawCommand, status, ...)`
 
-Called after a player finishes executing a command that has been registered via the `cmd` table. If the command handler returned successfully, `status` is `true` and the additional arguments get filled with values returned from the handler itself. If the execution ended with an error, `status` is `false`, followed by the error message or other data. Returning `true` will prevent the error from being logged.
+Called after a player finishes executing a command that has been registered via the `cmd` table. If the command handler returned successfully, `status` is `true` and the additional arguments get filled with values returned from the handler itself. If the execution ended with an error, `status` is `false`, followed by the error message or other data. Returning `true` will prevent the error from being propagated.
