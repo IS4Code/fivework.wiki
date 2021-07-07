@@ -17,14 +17,13 @@ The following sections are relevant to callback declarations, i.e. when you want
 A local callback is one that is defined only on one side of the communication (client or server) and uses directly an event that is processed by that side. There are 3 ways in total to declare such callback:
 ```lua
 -- Client
-function FW_RegisterCallback(name, eventname, cancellable, processor)
+function FW_RegisterCallback(name, eventname, processor)
 -- Server
-function FW_RegisterCallback(name, eventname, has_source, cancellable, processor)
-function FW_RegisterServerCallback(name, eventname, has_source, cancellable, processor)
+function FW_RegisterCallback(name, eventname, has_source, processor)
+function FW_RegisterServerCallback(name, eventname, has_source, processor)
 ```
 All arguments except `name` and `eventname` are optional. In any case, implementing such a callback results in an event registration (with normal `AddEventHandler`) using `eventname`. There are additional parameters that affect the processing of the callback:
 * `has_source` indicates that the global `source` variable is meaningful for this (server-side) event. It is prepended to the argument list if `true`.
-* `cancellable` indicates that the event can be cancelled. In this case, the callback should return `true` or `false`, causing the framework to call `CancelEvent` in case of the latter.
 * `processor` is an additional function that receives all the arguments supposed to be passed to the callback handler, and returns a different list of values that are actually given to the handler.
 
 The event handler goes through these steps when executing the callback:
@@ -33,7 +32,7 @@ The event handler goes through these steps when executing the callback:
 2. If `has_source` is `true`, include `source` in the original event arguments.
 3. If `processor` exists, call it with the arguments and replace them with its results.
 4. Call the actual callback handler.
-5. If `cancellable` is `true` and the result of the handler is `false` (`nil` is ignored), cancel the event.
+5. If the result of the handler is `false` (`nil` is ignored), cancel the event.
 
 `FW_RegisterServerCallback` is included for convenience. It additionally calls `RegisterServerEvent` so that the server may respond to networked events from clients in the same manner.
 
