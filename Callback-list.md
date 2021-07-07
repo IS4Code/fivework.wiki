@@ -64,6 +64,6 @@ Monitors the change of the result of a specific function. First, `FW_RegisterUpd
 
 Called when a player executes a command that has been registered via the `cmd` table. Returning `false` stops the command from executing.
 
-#### `OnPlayerPerformedCommand(playerid, rawCommand, ...)`
+#### `OnPlayerPerformedCommand(playerid, rawCommand, status, ...)`
 
-Called after a player finishes executing a command that has been registered via the `cmd` table. Additional arguments are values returned from the command handler itself.
+Called after a player finishes executing a command that has been registered via the `cmd` table. If the command handler returned successfully, `status` is `true` and the additional arguments get filled with values returned from the handler itself. If the execution ended with an error, `status` is `false`, followed by the error message or other data. Returning `true` will prevent the error from being logged.
