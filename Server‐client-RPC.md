@@ -38,6 +38,10 @@ This assumes that the first argument is the server id of an entity. It looks for
 
 Like `ForOwner`, but does not wait for the result, akin to `ForPlayerNoWait`.
 
+#### `FromPlayer`
+
+Not part of the actual RPC mechanism, but is used by [state observers](State-observers). Retrieves a value that has been previously updated in an event as a result of `FW_RegisterObserver`.
+
 ### Client-side suffixes
 
 These suffixes are visible only via the RPC mechanism and cannot be called from normal client-side scripts.
