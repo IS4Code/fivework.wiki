@@ -1,6 +1,6 @@
 ### Server-side functions
 
-#### `SendClientMessage`
+##### `SendClientMessage`
 
 ```lua
 function SendClientMessage(playerid, color, message)
@@ -26,23 +26,23 @@ SendClientMessage(10, {0, 0, 255}, {"A", "B", multiline = false})
 TriggerClientEvent('chat:addMessage', 10, {color = {0, 0, 255}, multiline = false, args = {"A", "B"}})
 ```
 
-#### `PlayerIdentifiers(playerid)`
+##### `PlayerIdentifiers(playerid)`
 
 Returns an iterator that lists all the player's string identifiers in the form `type, value`.
 
-#### `SaveResourceData(name, file, ...)`
+##### `SaveResourceData(name, file, ...)`
 
 Stores the arguments in a JSON-based format in path `file` for resource `name`.
 
-#### `LoadResourceData(name, file)`
+##### `LoadResourceData(name, file)`
 
 Loads the data back from `file`.
 
-#### `SaveScriptData(file, ...)`
+##### `SaveScriptData(file, ...)`
 
 Like `SaveResourceData`, but uses the current resource.
 
-#### `LoadScriptData(file)`
+##### `LoadScriptData(file)`
 
 Like `LoadResourceData`, but uses the current resource.
 
@@ -50,28 +50,28 @@ Like `LoadResourceData`, but uses the current resource.
 
 All client-side functions are also callable from the server via the RPC mechanism.
 
-#### `GetStringHash(text)`
+##### `GetStringHash(text)`
 
 Returns a `GetHashKey`-based hash of `text` without character-based collisions that affect the original function. Uppercase and lowercase letters are differentiated, and consecutive spaces are not treated as one.
 
-#### `GetStringEntry(text)`
+##### `GetStringEntry(text)`
 
 If `text` is a string, registers a GXT entry (via `AddTextEntry`) for `text` with a unique label corresponding to `text` and returns the label.
 Otherwise, if `text` is a table, treats its contents as individual labels and concatenates the result (with `text.sep` as the separator), returning a label that would correspond to the result. For example `{'STRING', 'STRING', sep=","}` will result in a label for `~a~,~a~`.
 
-#### `LoadModel(hash [, timeout])`
+##### `LoadModel(hash [, timeout])`
 
 Asynchronously attempts to load the model, up to `timeout` milliseconds. Returns `true` on success.
 
-#### `LoadCollisionAroundEntity(entity, x, y, z [, timeout])`
+##### `LoadCollisionAroundEntity(entity, x, y, z [, timeout])`
 
 Asynchronously attempts to load collision around an entity located at position `x, y, z`, up to `timeout` milliseconds. Returns `true` on success.
 
-#### `GetPlayerFromPed(ped)`
+##### `GetPlayerFromPed(ped)`
 
 Returns the player id that controls the ped.
 
-#### `FindNearestEntity(pos, iterator [, maxdist])`
+##### `FindNearestEntity(pos, iterator [, maxdist])`
 
 Finds the closest entity to `pos` in the iterator. Only entities up to `maxdist` are included. Returns the entity together with the distance to `pos`.
 
