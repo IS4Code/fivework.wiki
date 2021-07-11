@@ -54,7 +54,7 @@ Called when a player types a message into the chat (requires a chat resource). U
 
 #### `OnPlayerKeyStateChange(playerid, pressed, released)`
 
-Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` is the key was pressed/released in a frame.
+Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` if the key was pressed/released in the last frame.
 
 #### `OnPlayerUpdate(playerid, updates)`
 
