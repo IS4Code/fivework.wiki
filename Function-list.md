@@ -3,10 +3,10 @@
 ##### `SendClientMessage`
 
 ```lua
-function SendClientMessage(playerid, color, message)
-function SendClientMessageToAll(color, message)
-function SendClientMessageFormat(playerid, color, format, ...)
-function SendClientMessageToAllFormat(color, format, ...)
+SendClientMessage(playerid, color, message)
+SendClientMessageToAll(color, message)
+SendClientMessageFormat(playerid, color, format, ...)
+SendClientMessageToAllFormat(color, format, ...)
 ```
 
 Sends a chat message to a player (or all players). This triggers the `chat:addMessage` event for the corresponding clients, setting the usual fields. `color` can be a table `{r, g, b}` or an integer `0xRRGGBB`. `message` can be any primitive value, in which case it is converted to a table with a single string element, or a table.
@@ -78,15 +78,15 @@ Finds the closest entity to `pos` in the iterator. Only entities up to `maxdist`
 #### Entity enumerators
 
 ```lua
-function EnumerateAllObjects()
-function EnumerateAllPeds()
-function EnumerateVehicles()
-function EnumeratePickups()
-function EnumeratePeds() -- without player peds
-function EnumerateObjects() -- without attached objects
+EnumerateAllObjects()
+EnumerateAllPeds()
+EnumerateVehicles()
+EnumeratePickups()
+EnumeratePeds() -- without player peds
+EnumerateObjects() -- without attached objects
 ```
 
-Returns an iterator that goes through various entities.
+Returns an iterator that goes through various entities. The iterator is usable in a standard `for`…`in` loop.
 
 #### Declarative text commands
 
