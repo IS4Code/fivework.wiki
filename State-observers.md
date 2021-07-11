@@ -28,7 +28,7 @@ This system can also be used to retrieve information about specific arguments th
 FW_RegisterObserver('GetEntitySpeed', DoesEntityExist)
 ```
 
-The validator is `DoesEntityExist` in this case. This function is called for every value that is an argument of an event, or return value from an RPC call, or its keys and values if it is a table, recursively. The information is retrieved only if the validator succeeds. The validator is a function here, but it also can be a string (treated as a global variable and accessed during registration), `true` (it always succeeds) or a table (the argument is looked for inside).
+The validator is `DoesEntityExist` in this case. This function is called for every value that is an argument of an event, a value from another observer, return value from an RPC call, or its keys and values if it is a table, recursively. The information is retrieved only if the validator succeeds. The validator is a function here, but it also can be a string (treated as a global variable and accessed during registration), `true` (it always succeeds) or a table (the argument is looked for inside).
 
 The rest is simple again:
 ```lua
@@ -37,6 +37,8 @@ function public.OnSomeCustomEvent(playerid, serverid, localid)
 end
 ```
 Notice that the function now has an implicit parameter, which must be the actual argument whose state was observed.
+
+Be aware that observers may be invoked recursively on all created values. An observer will not be invoked on a value that has been already processed in the event before, or on `nil` or NaN values.
 
 ### Parameterized observers
 
