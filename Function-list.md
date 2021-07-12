@@ -57,7 +57,7 @@ Returns a `GetHashKey`-based hash of `text` without character-based collisions t
 ##### `GetStringEntry(text)`
 
 If `text` is a string, registers a GXT entry (via `AddTextEntry`) for `text` with a unique label corresponding to `text` and returns the label.
-Otherwise, if `text` is a table, treats its contents as individual labels and concatenates the result (with `text.sep` as the separator), returning a label that would correspond to the result. For example `{'STRING', 'STRING', sep=","}` will result in a label for `~a~,~a~`.
+Otherwise, if `text` is a table, treats its contents as individual labels and concatenates the result (with `text.sep` as the separator), returning a label that would correspond to the result. For example `{'STRING', 'STRING', sep=","}` will result in a label for `~a~,~a~`. If the table has only one element, it simply returns it.
 
 ##### `LoadModel(hash [, timeout])`
 
