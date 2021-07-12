@@ -138,7 +138,7 @@ ScaleformScriptHudMovie(hudComponent) -- BeginScaleformScriptHudMovieMethod
 ScaleformMinimapMovie(miniMap) -- CallMinimapScaleformFunction
 ```
 
-If `ScaleformMovie` is used with a string argument, it first creates the scaleform. The `gc` parameter controls whether the scaleform should also be automatically removed when it falls out of scope, it is `false` to integer arguments and `true` for string arguments.
+If `ScaleformMovie` is used with a string argument, it first creates the scaleform. The `gc` parameter controls whether the scaleform should also be automatically removed by the garbage collector when the result is no longer accessible; it is `false` for integer arguments and `true` for string arguments.
 
 It is best to show how to control the object with an example:
 ```lua
@@ -162,14 +162,16 @@ SetScaleformMovieAsNoLongerNeeded(scaleform)
 ```
 The name of the method is translated to the corresponding naming style, and the arguments are pushed in order with respect to their types. Like with the text commands, the argument can also be a table with a single key, in which case `ScaleformMovieMethodAddParam…` is called with the key appended, and the value as its arguments.
 
-To control the expected return value from the function, <code>Return<i>&lt;type&gt;</i></code> can appended to the method name. If `type` is "None", the behaviour is not affected in any way, otherwise if it appended to `GetScaleformMovieMethodReturnValue…` which is used when retrieving the value ("Bool", "Int" and "String" are supported by default).
+To control the expected return value from the function, <code>Return<i>&lt;type&gt;</i></code> can appended to the method name. If `type` is "None", the behaviour is not affected in any way, otherwise it is appended to `GetScaleformMovieMethodReturnValue…` which is used when retrieving the value ("Bool", "Int" and "String" are defined by default).
 
-For example, `MethodNameReturnString()` would correspond to:
+For example, `return MethodNameReturnString()` would correspond to:
 ```lua
 BeginScaleformMovieMethod(scaleform, 'METHOD_NAME')
 local retval = EndScaleformMovieMethodReturnValue()
 while not IsScaleformMovieMethodReturnValueReady(retval) do
   Citizen.Wait(0)
 end
-GetScaleformMovieMethodReturnValueString(retval)
+return GetScaleformMovieMethodReturnValueString(retval)
 ```
+
+Calling any method on the scaleform object also asynchronously waits until it is fully loaded.
