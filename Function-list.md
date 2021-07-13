@@ -98,18 +98,18 @@ ThefeedPostTicker(text, data, ...)
 
 Calls the corresponding `BeginTextCommand…(GetStringEntry(text))` and `EndTextCommand…(...)` functions, based on the function name.
 
-`data` has a specific structure that affects which functions are called between the enclosing commands. It is a table either storing other tables with the specific fields, or storing the fields directly. Any field name except `Components` is called as `SetText…`. If the field value is a table, it is unpacked and used as the arguments (otherwise it is used as the single argument to the function).
+`data` has a specific structure that affects which functions are called between the enclosing commands. It is a table either storing other tables with the specific fields, or storing the fields directly. Any field name is called as `SetText…`. If the field value is a table, it is unpacked and used as the arguments (otherwise it is used as the single argument to the function).
 
-The `Components` field should contain a sequence of values specifying additional substituted values (for `~a~`, `~1~` or similar in `text`). The substitution function depends on the type of the value (or the first element of the table): it is `AddTextComponentInteger` or `AddTextComponentFormattedInteger` for integers, `AddTextComponentFloat` for floats, and `AddTextComponentSubstringPlayerName` for other primitive values. If the value is a table with a single key, `AddTextComponentSubstring…` is called with the key appended, and the value as its arguments.
+The `data` table is also a sequence of values specifying additional substituted values (for `~a~`, `~1~` or similar in `text`). The substitution function depends on the type of the value (or the first element of the table): it is `AddTextComponentInteger` or `AddTextComponentFormattedInteger` for integers, `AddTextComponentFloat` for floats, and `AddTextComponentSubstringPlayerName` for other primitive values. If the value is a table with a single key, `AddTextComponentSubstring…` is called with the key appended, and the value as its arguments.
 
 Example:
 ```lua
 DisplayTextThisFrame(text, {
+  3, {0.5, 2}, "str", {Website = "web"},
   Font = 1,
   Proportional = 1,
   Colour = {0, 255, 0, 255},
   Outline = {},
-  Components = {3, {0.5, 2}, "str", {Website = "web"}}
 }, x, y)
 
 -- corresponds to
@@ -125,6 +125,8 @@ AddTextComponentSubstringPlayerName("str")
 AddTextComponentSubstringWebsite("web")
 EndTextCommandDisplayText(x, y)
 ```
+
+For convenience, there are also two additional functions defined: `SetTextComponents(...)` and `SetTextComponentsList(list)`. This way it is also possible to use a `Components` or `ComponentsList` field in the `data` table if one wishes to.
 
 #### Scaleform wrappers
 
