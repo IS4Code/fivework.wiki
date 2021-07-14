@@ -4,9 +4,9 @@ The framework allows to write sequential code but with the ability to wait for c
 
 Most of the time, it is not necessary to do anything special when calling an asynchronous function (i.e. a function that may wait for an event), however, there are some things you should be aware of:
 
-* **Do not** call any such a function inside `Citizen.CreateThread`. The asynchronous model in this framework is very similar to what Cfx already provides, but allows yielding a custom scheduler that resumes the execution when desired. This is not compatible with the default system and could result in all sorts of issues.
-* Additionally, do not call `Citizen.Wait` or `Citizen.Await` inside an asynchronously executed function. They are meant to be used inside `Citizen.CreateThread`. However, it is possible to execute a function in the default system with `FW_Threaded`.
-* Waiting is done automatically, but this means that when the execution of such a function ends, the environment can be in a different state than before. Variables may be different, players may disconnect, entities may be removed etc.
+* **Do not** call any such a function inside `Citizen.CreateThread`. The asynchronous model in this framework is very similar to what Cfx already provides, but allows yielding a custom scheduler that resumes the execution when desired. This is not compatible with the default system and could result in all sorts of issues. Functions that use the framework system could however be called via `FW_Awaited`.
+* Additionally, do not call `Citizen.Wait` or `Citizen.Await` inside an asynchronously executed function. They are meant to be used inside `Citizen.CreateThread`. However, it is possible to execute a function that uses the default system via `FW_Threaded`.
+* Waiting is done automatically, but this means that when the execution of such a function ends, the environment can be in a different state than before. Variables may be different, players may have disconnected, entities may have been removed etc.
 * An asynchronous context is created automatically in framework-controlled event and command handlers. In other cases, `FW_Async` must be used first.
 
 ### Basic functions
@@ -36,3 +36,7 @@ Useful if you want to return specific values from `FW_Async` or a continuation. 
 * If the execution is followed by another asynchronous operation (the continuation itself returned `false`), the values passed to `Yield` are returned instead (again prepended with `false`) from `FW_Async`.
 
 Note that the first result of `FW_Async` does not actually mean whether the code ran to the end, but whether a call to `coroutine.yield` occured during the execution. `Yield` itself has to call the function immediately to know whether it returned normally.
+
+##### `FW_Awaited(func, ...)`
+
+Wraps a call to `FW_Async(func, ...)` inside a promise object and calls `Citizen.Await` on it. This function has to be used from a native thread and can be used to wait for the result of a function that uses the framework system.
