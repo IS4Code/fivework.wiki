@@ -24,10 +24,6 @@ This function does all the hard work of setting up a coroutine and processing it
 
 Like `Citizen.Wait`, but usable in `FW_Async`. Schedules the execution of the following code after the specified duration.
 
-##### `FW_Threaded(func, ...)`
-
-Executes `func(...)` inside `Citizen.CreateThread` but as an asynchronous operation, thus it waits until it finishes. `Citizen.Wait` can be used inside the function.
-
 ##### `Yield(...)`
 
 Useful if you want to return specific values from `FW_Async` or a continuation. Its scheduler resumes the execution.
@@ -36,6 +32,10 @@ Useful if you want to return specific values from `FW_Async` or a continuation. 
 * If the execution is followed by another asynchronous operation (the continuation itself returned `false`), the values passed to `Yield` are returned instead (again prepended with `false`) from `FW_Async`.
 
 Note that the first result of `FW_Async` does not actually mean whether the code ran to the end, but whether a call to `coroutine.yield` occured during the execution. `Yield` itself has to call the function immediately to know whether it returned normally.
+
+##### `FW_Threaded(func, ...)`
+
+Executes `func(...)` inside `Citizen.CreateThread` but as an asynchronous operation, thus it waits until it finishes. `Citizen.Wait` etc. can be used inside the function.
 
 ##### `FW_Awaited(func, ...)`
 
