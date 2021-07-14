@@ -50,7 +50,7 @@ FW_RegisterObserver('GetEntityRotation', DoesEntityExist, 1)
 FW_RegisterObserver('GetEntityRotation', DoesEntityExist, 2)
 ```
 
-This really creates 3 observers for the same function, differing only in the additional argument. They call `GetEntityRotation(entity, 0)` etc. when processed.
+This really creates 3 observers for the same function, differing only in the additional argument. They call `GetEntityRotation(entity, 0)` etc. when processed. On the server, the arguments must be specified exactly as written in `FW_RegisterObserver` when retrieving the value:
 
 ```lua
 function public.OnSomeCustomEvent(playerid, serverid, localid)
