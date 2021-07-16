@@ -81,7 +81,7 @@ The first argument to this function toggles or affects the effect. If boolean is
 
 #### `Named`
 
-Similarly, looks for a function with `ThisFrame` appended to the name, but uses a key/index as the first argument to identify the effect. Thus multiple effects using the same function can be executing at the same time and controlled with their respective keys. This can be viewed as an extension of the behaviour without `AtIndex`, in that the key is the function itself.
+Similarly, looks for a function with `ThisFrame` appended to the base name, but uses a key/index as the first argument to identify the effect. Thus multiple effects using the same function can be executing at the same time and controlled with their respective keys. This can be viewed as an extension of the behaviour without `Named`, where the key is the function itself.
 
 #### `EachFrame`
 
