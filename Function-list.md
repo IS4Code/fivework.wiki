@@ -80,10 +80,13 @@ Finds the closest entity to `pos` in the iterator. Only entities up to `maxdist`
 ```lua
 EnumerateAllObjects()
 EnumerateAllPeds()
-EnumerateVehicles()
+EnumerateAllVehicles()
 EnumeratePickups()
-EnumeratePeds() -- without player peds
 EnumerateObjects() -- without attached objects
+EnumeratePeds() -- without player peds
+EnumerateVehicles() -- without player's vehicle
+EnumerateAllEntities()
+EnumerateEntities()
 ```
 
 Returns an iterator that goes through various entities. The iterator is usable in a standard `for`…`in` loop.
