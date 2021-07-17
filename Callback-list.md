@@ -54,11 +54,13 @@ Called when a player types a message into the chat (requires a chat resource). U
 
 #### `OnPlayerKeyStateChange(playerid, pressed, released)`
 
-Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` if the key was pressed/released in the last frame.
+Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` if the key was pressed/released in the last frame. Other usable functions are `FW_UnregisterControlKey` and `FW_IsControlKeyRegistered`, with the same parameters.
 
 #### `OnPlayerUpdate(playerid, updates)`
 
-Monitors the change of the result of a specific function. First, `FW_RegisterUpdate(fname, ...)` must be called to register a specific function with the name `fname` to be called on every frame. If the result of the function changes from the previous value, the event is triggered. `updates` is a table with table keys and table values; each key contains prior arguments to `FW_RegisterUpdate` (beginning with the function name), while the value contains the new result and the old result of the function, in this order.
+Monitors the change of the result of a specific function. First, `FW_RegisterUpdate(fname, ...)` must be called to register a specific function with the name `fname` to be called on every frame. If the result of the function changes from the previous value, the event is triggered. `updates` is a table with table keys and table values; each key contains prior arguments to `FW_RegisterUpdate` (beginning with the function name), while the value contains the new result and the old result of the function, in this order. Functions `FW_UnregisterUpdate` and `FW_IsUpdateRegistered` are also available.
+
+By default, the monitored function is called every frame, but it is possible to change this interval in case the function is more time-consuming. `FW_SetUpdateInterval` can be used either with a single interval argument, setting the default interval, or followed by the same arguments as `FW_RegisterUpdate`, setting the specific interval for a single monitor. `FW_GetUpdateInterval` is available as well.
 
 #### `OnPlayerReceivedCommand(playerid, rawCommand, ...)`
 
