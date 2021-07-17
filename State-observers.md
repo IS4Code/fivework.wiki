@@ -6,7 +6,7 @@ end
 ```
 This call however carries a burden of having to wait for the reply that contains the result of the function. It would be much better to have that information available earlier, just in case.
 
-*Note: The observed state is updated only in callbacks that are handled via `FW_RegisterNetCallback`, and in results from RPC.*
+*Note: The observed state can only be updated in callbacks that are handled via `FW_RegisterNetCallback`, and in results from RPC. The framework cannot affect the execution of normal events.*
 
 This is what state observers are useful for. In this case, one can register an observer first (in client code):
 ```lua
@@ -69,3 +69,7 @@ Again, the value is retrieved via `IsPrevWeatherTypeFromPlayer(playerid, 'clear'
 ### Errors in observers
 
 If an error occurs in a validator, it is treated as an unsuccessful match. If an error occurs in the actual observed function, the error is packed and re-raised on the server when the result is accessed.
+
+#### `FW_UnregisterObserver(name, ...)`
+
+This function can be used to remove a previously registered observer. The arguments are the same as for `FW_RegisterObserver` but without the validator.
