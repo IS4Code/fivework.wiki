@@ -167,7 +167,7 @@ SetScaleformMovieAsNoLongerNeeded(scaleform)
 ```
 The name of the method is translated to the corresponding naming style, and the arguments are pushed in order with respect to their types. Like with the text commands, the argument can also be a table with a single key, in which case `ScaleformMovieMethodAddParam…` is called with the key appended, and the value as its arguments.
 
-To control the expected return value from the function, <code>Return<i>&lt;type&gt;</i></code> can appended to the method name. If `type` is "None", the behaviour is not affected in any way, otherwise it is appended to `GetScaleformMovieMethodReturnValue…` which is used when retrieving the value ("Bool", "Int" and "String" are defined by default).
+To control the expected return value from the function, <code>Return<i>&lt;type&gt;</i></code> can be appended to the method name. If `type` is "None", the behaviour is not affected in any way, otherwise it is appended to `GetScaleformMovieMethodReturnValue…` which is used when retrieving the value ("Bool", "Int" and "String" are defined by default).
 
 For example, `return MethodNameReturnString()` would correspond to:
 ```lua
