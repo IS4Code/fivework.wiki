@@ -24,7 +24,7 @@ Retrieves the monitor interval for a function update.
 
 ### Default values
 
-By default, `nil` is considered the initial value for every monitored function, but there are also additional functions that allow specifying the default value of the monitored function.
+By default, `nil` is considered the initial value for every monitored function, but there are also additional functions that allow specifying the default value of the monitored function. These functions have `Default` at the end, and `value` following `fname`.
 
 ##### `FW_RegisterUpdateDefault(fname, value, ...)`
 
@@ -33,3 +33,14 @@ Like `FW_RegisterUpdate`, but `value` is considered the initial value and a chan
 ##### `FW_UnregisterUpdateDefault(fname, value, ...)`
 
 Like `FW_UnregisterUpdate`, but `OnPlayerUpdate` will not be called if the current value is `value`.
+
+### Keys
+
+Monitors created by `FW_RegisterUpdate(fname, ...)` are identified by the value of both `fname` and all the arguments. This makes it possible to monitor two function calls with the same name but different arguments, for example `GetAmmoInPedWeapon` differing in both ped and weapon. It is however possible to specify the number of arguments that should contribute to the identification of the monitor. These functions have `Key` after `Update` (before `Default`), and with `key_length` following `fname` (and before `value`).
+
+##### `FW_RegisterUpdateKey(fname, key_length, ...)`
+
+Like `FW_RegisterUpdate`, but `key_length` specifies the length of the initial portion of `...` that forms the key. If 0, only `fname` forms the key and thus the registration may overwrite any previously existing monitor of the same function (and key length). If `nil`, all arguments are used for the key.
+
+The `key_length` parameter is specified only when registering the monitor. It is not necessary for other functions ‒ simply provide only the relevant number of arguments in `...`.
+
