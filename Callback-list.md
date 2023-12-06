@@ -98,7 +98,7 @@ Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pres
 
 #### `OnPlayerUpdate(playerid, updates)`
 
-Monitors the change of the result of a specific client-side function. See [player updates] for more information.
+Monitors the change of the result of a specific client-side function. See [[player updates]] for more information.
 
 #### `OnPlayerReceivedCommand(playerid, rawCommand, ...)`
 
@@ -114,15 +114,15 @@ Called when a player requests to call a callback that has not been registered. C
 
 #### `OnPlayerEnterExitArea(playerid, name, entered)`
 
-Called when a player entered or exited a named area (see [player updates]).
+Called when a player entered or exited a named area (see [[player updates]]).
 
 #### `OnPlayerEnterExitSphere(playerid, name, entered)`
 
-Called when a player entered or exited a named sphere (see [player updates]).
+Called when a player entered or exited a named sphere (see [[player updates]]).
 
 #### `OnPlayerEnterExitCircle(playerid, name, entered)`
 
-Called when a player entered or exited a named circle (see [player updates]).
+Called when a player entered or exited a named circle (see [[player updates]]).
 
 ### NativeUI integration
 
