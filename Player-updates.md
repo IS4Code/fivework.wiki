@@ -86,3 +86,71 @@ Like `FW_SetUpdateInterval`, but locates the monitor in a particular group. Sinc
 ##### `FW_GetGroupUpdateInterval(group, fname, ...)`
 
 Like `FW_GetUpdateInterval`, but locates the monitor in a particular group.
+
+### Area checks
+
+Area checks are an optional convenience mechanism implemented using updates, allowing to monitor a player's presence in a particular area. They are implemented using this trio of position checking functions:
+```lua
+function IsEntityWithinRange(entity, x, y, z, range) -- sphere
+  local pos = GetEntityCoords(entity)
+  return GetDistanceBetweenCoords(pos.x, pos.y, pos.z, x, y, z, true) <= range
+end
+
+function IsEntityWithinRange2D(entity, x, y, z, range) -- circle
+  local pos = GetEntityCoords(entity)
+  return GetDistanceBetweenCoords(pos.x, pos.y, pos.z, x, y, z, false) <= range
+end
+
+function IsEntityWithinArea(entity, x1, y1, z1, x2, y2, z2) -- area
+  local pos = GetEntityCoords(entity)
+  return pos.x >= x1 and pos.x <= x2 and pos.y >= y1 and pos.y <= y2 and pos.z >= z1 and pos.z <= z2
+end
+```
+
+##### `CheckPlayerUpdates(updates)`
+
+Call this function in `OnPlayerUpdate` (as `CheckPlayerUpdates(playerid, updates)` on the server) in order to trigger any of the custom area check callbacks. This function browses `updates` and looks for any updates corresponding to area checks (and removes them in the process).
+
+##### `Register*Check(name, ...)`
+
+```lua
+-- client
+function RegisterAreaCheck(name, ...)
+function RegisterSphereCheck(name, ...)
+function RegisterCircleCheck(name, ...)
+function RegisterGroupAreaCheck(group, name, ...)
+function RegisterGroupSphereCheck(group, name, ...)
+function RegisterGroupCircleCheck(group, name, ...)
+
+-- server
+function RegisterPlayerAreaCheck(playerid, name, ...)
+function RegisterPlayerSphereCheck(playerid, name, ...)
+function RegisterPlayerCircleCheck(playerid, name, ...)
+function RegisterPlayerGroupAreaCheck(playerid, group, name, ...)
+function RegisterPlayerGroupSphereCheck(playerid, group, name, ...)
+function RegisterPlayerGroupCircleCheck(playerid, group, name, ...)
+```
+
+Registers a particular area check to a particular name, and optionally a group. The arguments correspond to what is ultimately passed to the position checking function (after `entity`).
+
+##### `Unregister*Check(name)`
+
+```lua
+-- client
+function UnregisterAreaCheck(name)
+function UnregisterSphereCheck(name)
+function UnregisterCircleCheck(name)
+function UnregisterGroupAreaCheck(group, name)
+function UnregisterGroupSphereCheck(group, name)
+function UnregisterGroupCircleCheck(group, name)
+
+-- server
+function UnregisterPlayerAreaCheck(playerid, name)
+function UnregisterPlayerSphereCheck(playerid, name)
+function UnregisterPlayerCircleCheck(playerid, name)
+function UnregisterPlayerGroupAreaCheck(playerid, group, name)
+function UnregisterPlayerGroupSphereCheck(playerid, group, name)
+function UnregisterPlayerGroupCircleCheck(playerid, group, name)
+```
+
+Unregisters a particular area check, optionally from a group.
