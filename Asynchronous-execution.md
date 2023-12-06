@@ -15,10 +15,10 @@ Most of the time, it is not necessary to do anything special when calling an asy
 
 This function does all the hard work of setting up a coroutine and processing its execution. First, it calls `func(...)` inside the coroutine.
 
-* If the function yields (using `coroutine.yield` or an asynchronous function), the first result is assumed to be a "scheduler" function. This function is called with a continuation function as the first argument. The additional arguments are the other yielded values. The continuation function again resumes the coroutine with its input which is then interpreted as the result of `coroutine.yield`.
+* If the function yields (using `FW_Schedule` or an asynchronous function), the first result is assumed to be a "scheduler" function. This function is called with a continuation function as the first argument. The additional arguments are the other yielded values. The continuation function again resumes the coroutine with its input which is then interpreted as the result of `coroutine.yield`.
 * It is the responsibility of the scheduler to call the continuation function exactly once at some point in the future.
 * The result of `FW_Async` is either `true, ...` if the function executed normally without any asynchronous call, or otherwise `false, scheduler(...)` (`...` being the returned/yielded values). The actual returned values from the scheduler (not the ones that were passed to the continuation) can therefore be used to observe the details about the asynchronous operation from the outside. The continuation function passed to the scheduler also follows this pattern.
-* Errors in the coroutine are not handled in any special way. An unhandled error is rethrown outside of `coroutine.resume`. `pcall` and similar functions can be used 
+* Errors in the coroutine are not captured internally via `xpcall`, in which case `FW_Traceback` is used to capture the stack trace, and `FW_ErrorLog` to report the error.
 
 ##### `Sleep(ms)`
 
@@ -31,11 +31,23 @@ Useful if you want to return specific values from `FW_Async` or a continuation. 
 * If the execution ended without any additional asynchronous operation, the result of the scheduler is whatever the actual function returned. Thus the result of `FW_Async` can be expected to be `false` plus the values returned from the function.
 * If the execution is followed by another asynchronous operation (the continuation itself returned `false`), the values passed to `Yield` are returned instead (again prepended with `false`) from `FW_Async`.
 
-Note that the first result of `FW_Async` does not actually mean whether the code ran to the end, but whether a call to `coroutine.yield` occured during the execution. `Yield` itself has to call the function immediately to know whether it returned normally.
+Note that the first result of `FW_Async` does not actually mean whether the code ran to the end, but whether a call to `coroutine.yield` occurred during the execution. `Yield` itself has to call the function immediately to know whether it returned normally.
+
+##### `FW_IsAsync()`
+
+Returns `true` if the current coroutine has been created by `FW_Async` (or marked via `FW_MarkAsync`). A coroutine needs to be considered asynchronous in order to use `FW_Schedule` (and functions like `Sleep` and other that use it).
+
+##### `FW_MarkAsync(thread)`
+
+Marks a particular coroutine (or the current one) as asynchronous, in order to use functions that require `FW_IsAsync()` return `true`.
+
+##### `FW_Schedule(scheduler, ...)`
+
+This is the preferred function to call when defining custom asynchronous actions in use with `FW_Async`. Internally, it only asserts `FW_IsAsync()` and calls `coroutine.yield`.
 
 ##### `FW_Threaded(func, ...)`
 
-Executes `func(...)` inside `Citizen.CreateThread` but as an asynchronous operation, thus it waits until it finishes. `Citizen.Wait` etc. can be used inside the function.
+Executes `func(...)` inside `Citizen.CreateThread` but as an asynchronous operation, thus it waits until it finishes. `Citizen.Wait` etc. can be used inside the function. This can be used to adapt code that uses the CFX way of running threads to the framework.
 
 ##### `FW_Awaited(func, ...)`
 
