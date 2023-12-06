@@ -1,5 +1,25 @@
 See [FiveM Docs](https://docs.fivem.net/docs/scripting-reference/events/server-events/) for description of standard events.
 
+### Server and resources
+
+#### `OnResourceStart(name)`
+
+Called when a resource is started.
+
+#### `OnResourceStop(name)`
+
+Called when a resource is stopped.
+
+#### `OnScriptInit()`
+
+Called when the current resource has loaded.
+
+#### `OnScriptExit()`
+
+Called when the current resource is being unloaded.
+
+### Entities
+
 #### `OnEntityCreated(entityid)`
 
 Called when an entity is created.
@@ -8,9 +28,19 @@ Called when an entity is created.
 
 Called during the creation of an entity. Use `return false` to cancel it.
 
-#### `OnResourceStart(name)`
+#### `OnWeaponDamage(playerid, data)`
 
-Called when a resource is started.
+Called when a client wants to apply damage to a server-owned entity. Use `return false` to cancel it.
+
+#### `OnEntityDamaged(playerid, victim, attacker, weapon, fatal, ...)`
+
+Called when a player reports damaging an entity.
+
+#### `OnVehicleDestroyed(playerid, entity, destroyer, weapon, ...)`
+
+Called when a vehicle is destroyed.
+
+### Players
 
 #### `OnPlayerConnect(playerid)`
 
@@ -36,17 +66,27 @@ Called after a player finishes exiting a vehicle. Requires `baseevents`.
 
 Called when a player finishes loading the script.
 
+#### `OnPlayerActivate(playerid)`
+
+Called when a player becomes active in the network (on `NetworkIsPlayerActive`).
+
 #### `OnPlayerSpawn(playerid)`
 
 Called when a player spawns.
 
-#### `OnGameEvent(playerid, name, ...)`
-
-Called when a specific game-related event occurs for the player. See [here](https://docs.fivem.net/docs/game-references/game-events/) for a list of events.
-
 #### `OnPlayerDeath(playerid, reason, killerid, killerpos, data)`
 
 Called when a player is killed or dies for another reason.
+
+#### `OnPlayerPickup(playerid, pickup, player, hash, amount, ...)`
+
+Called when a player picks up a pickup.
+
+### Player events
+
+#### `OnGameEvent(playerid, name, ...)`
+
+Called when a specific game-related event occurs for the player. See [here](https://docs.fivem.net/docs/game-references/game-events/) for a list of events.
 
 #### `OnPlayerText(playerid, message)`
 
@@ -54,13 +94,11 @@ Called when a player types a message into the chat (requires a chat resource). U
 
 #### `OnPlayerKeyStateChange(playerid, pressed, released)`
 
-Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` if the key was pressed/released in the last frame. Other usable functions are `FW_UnregisterControlKey` and `FW_IsControlKeyRegistered`, with the same parameters.
+Requires `FW_RegisterControlKey([controller,] key)` in order to be called. `pressed` and `released` are tables indexed by the specific keys, containing `true` if the key was pressed/released in the last frame. Other usable functions are `FW_UnregisterControlKey` and `FW_IsControlKeyRegistered`, with the same parameters. This callback can also monitor disabled controls.
 
 #### `OnPlayerUpdate(playerid, updates)`
 
-Monitors the change of the result of a specific function. First, `FW_RegisterUpdate(fname, ...)` must be called to register a specific function with the name `fname` to be called on every frame. If the result of the function changes from the previous value, the event is triggered. `updates` is a table with table keys and table values; each key contains prior arguments to `FW_RegisterUpdate` (beginning with the function name), while the value contains the new result and the old result of the function, in this order. Functions `FW_UnregisterUpdate` and `FW_IsUpdateRegistered` are also available.
-
-By default, the monitored function is called every frame, but it is possible to change this interval in case the function is more time-consuming. `FW_SetUpdateInterval` can be used either with a single interval argument, setting the default interval, or followed by the same arguments as `FW_RegisterUpdate`, setting the specific interval for a single monitor. `FW_GetUpdateInterval` is available as well.
+Monitors the change of the result of a specific client-side function. See [player updates] for more information.
 
 #### `OnPlayerReceivedCommand(playerid, rawCommand, ...)`
 
@@ -69,3 +107,35 @@ Called when a player executes a command that has been registered via the `cmd` t
 #### `OnPlayerPerformedCommand(playerid, rawCommand, status, ...)`
 
 Called after a player finishes executing a command that has been registered via the `cmd` table. If the command handler returned successfully, `status` is `true` and the additional arguments get filled with values returned from the handler itself. If the execution ended with an error, `status` is `false`, followed by the error message or other data. Returning `true` will prevent the error from being propagated.
+
+#### `OnUnregisteredNetCallback(playerid, name, args)`
+
+Called when a player requests to call a callback that has not been registered. Can be used to detect players tampering with the script.
+
+#### `OnPlayerEnterExitArea(playerid, name, entered)`
+
+Called when a player entered or exited a named area (see [player updates]).
+
+#### `OnPlayerEnterExitSphere(playerid, name, entered)`
+
+Called when a player entered or exited a named sphere (see [player updates]).
+
+#### `OnPlayerEnterExitCircle(playerid, name, entered)`
+
+Called when a player entered or exited a named circle (see [player updates]).
+
+### NativeUI integration
+
+These callbacks are invoked from menus created by `ShowMenu`. Individual menu items are identified by their names.
+
+#### `OnNativeUIIndexChange(playerid, menu, newindex)`
+#### `OnNativeUIListChange(playerid, menu, list, newindex)`
+#### `OnNativeUISliderChange(playerid, menu, slider, newindex)`
+#### `OnNativeUIProgressChange(playerid, menu, progress, newindex)`
+#### `OnNativeUICheckboxChange(playerid, menu, item, checked)`
+#### `OnNativeUIListSelect(playerid, menu, list, index)`
+#### `OnNativeUISliderSelect(playerid, menu, slider, index)`
+#### `OnNativeUIProgressSelect(playerid, menu, progress, index)`
+#### `OnNativeUIItemSelect(playerid, menu, item, index)`
+#### `OnNativeUIMenuChanged(playerid, menu, newmenu, forward)`
+#### `OnNativeUIMenuClosed(playerid, menu)`
