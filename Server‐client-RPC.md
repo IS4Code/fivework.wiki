@@ -16,31 +16,59 @@ These suffixes transform the function on the server, before any actual code is e
 
 #### `ForPlayer`
 
-The first parameter is an identifier of a player. This sends a message to the player, instructing the game to call the base function with the remaining arguments. The client then executes the function, sending back the result (or error) to the server. In the meantime, the execution of the coroutine on the server is paused, and it is resumed when the result of the call arrives. Therefore, this function can be used to check that the call was successful, or to retrieve any information from the player, at the cost of waiting a bit for the result (this is asynchronous in all cases however).
+The first parameter is an identifier of a player. This sends a message to the player, instructing the game to call the base function with the remaining arguments. This function continues immediately and does not wait for any result. This function retrieves another function, which can be called to wait for the actual result of the call (specifying the timeout as its single argument). If the function ends in an unhandled error, it is logged using `FW_ErrorLog`.
 
-#### `ForPlayerNoWait`
+#### `ForPlayerWait`
 
-Like `ForPlayer`, but continues immediately and does not wait for any result.
+Like `ForPlayer`, but when the client executes the function, it sends back the result (or error) to the server. In the meantime, the execution of the coroutine on the server is paused, and it is resumed when the result of the call arrives. Therefore, this function can be used to check that the call was successful, or to retrieve any information from the player, at the cost of waiting a bit for the result (this is asynchronous in all cases however, and can be executed concurrently using `FW_Async`).
+
+#### `ForPlayerTryWait`
+
+Like `ForPlayerWait`, but wrapped in a call to `pcall`, ensuring that erroneous calls do not stop the execution of the code.
+
+#### `ForPlayerTimeout`
+
+Like `ForPlayerWait`, but with an additional argument after the `playerid` with timeout in milliseconds. If the function's result does not come within the timeout, the call ends with an error.
+
+#### `ForPlayerTryTimeout`
+
+A combination of `ForPlayerTryWait` and `ForPlayerTryTimeout`. A timeout does not stop the execution of the code.
+
+#### `ForPlayerDiscard`
+
+Like `ForPlayer`, but does not return anything and thus does not allocate any resources to be able to link the results back to the call.
 
 #### `ForAll`
 
-Executes the function on all clients. Does not wait for any of them.
+Executes the function on all clients. Does not wait for any of them, but returns a table of function that can be used to wait for any particular player when indexed by that player's ID, in the similar manner as `ForPlayer`.
+
+#### `ForAllDiscard`
+
+Like `ForAll`, but does not return any results, similarly to `ForPlayerDiscard`.
 
 #### `ForGroup`
 
-Like `ForPlayerNoWait`, but the first argument is a collection that specifies the players that should receive the call. It can be either a table, in which case it is iterated with `ipairs`, or an iterator function.
+Like `ForAll`, but the first argument is a collection that specifies the players that should receive the call. It can be either a table, in which case it is iterated with `ipairs`, or an iterator function (e.g. a result from `pairs` or `ipairs).
 
-#### `ForOwner`
+#### `ForGroupDiscard`
 
-This assumes that the first argument is the server id of an entity. It looks for the owner of the entity, then obtains the network id of the entity and sends it to the player, appending `NetworkIdIn1` to the base function name. This function waits for the result like `ForPlayer`.
+Like `ForGroup` and `ForAllDiscard`.
 
-#### `ForOwnerNoWait`
+#### `ForOwner*`
+```
+ForOwner
+ForOwnerWait
+ForOwnerTryWait
+ForOwnerTimeout
+ForOwnerTryTimeout
+ForOwnerDiscard
+```
 
-Like `ForOwner`, but does not wait for the result, akin to `ForPlayerNoWait`.
+This assumes that the first argument is the server id of an entity. It looks for the owner of the entity, then obtains the network id of the entity and sends it to the player, appending `NetworkIdIn1` to the base function name. Otherwise it behaves like the corresponding `ForPlayer*` suffixes.
 
 #### `FromPlayer`
 
-Not part of the actual RPC mechanism, but is used by [state observers](State-observers). Retrieves a value that has been previously updated in an event as a result of `FW_RegisterObserver`.
+Not part of the actual RPC mechanism, but is used by [[state observers]]. Retrieves a value that has been previously updated in an event as a result of `FW_RegisterObserver`.
 
 ### Client-side suffixes
 
@@ -73,6 +101,10 @@ Relocates the *n*-th argument to the first position, moving all the other argume
 
 Relocates the *n*-th returned value to the first position, moving all the other results in-between to fill its place, before returning.
 
+#### `Skip`
+
+Skips the first argument, useful for [[player updates]] when it is the single part of a key.
+
 #### `ThisFrame`
 
 This suffix is a bit special, in that it is its absence instead of presence that is checked. In that case, `ThisFrame` is appended to the base function name, and if that function exists, it is registered to be called on each following frame, unless another call to the same function stops it.
@@ -90,6 +122,48 @@ Same usage as with `ThisFrame`, but it is a normal suffix and it also permits th
 #### `EachFrameNamed`
 
 A combination of the previous two, looks for the same functions but allows specifying the key.
+
+#### `Self`
+
+Prepends the result of `PlayerId()` to the argument list, so if a particular function is made to check something for a specific player, this can be used to check the current player.
+
+#### `SelfPed`
+
+Prepends the result of `PlayerPedId()` to the argument list, useful for calling ped-related functions on the player ped.
+
+#### `ToName`
+
+Interprets the first argument to the function as a special variable name, and when the function returns, stores its result to that name.
+
+#### `WithName`
+
+Interprets the first argument to the function as a special variable name, and replaces it with the value previously stored via `ToName` at that name.
+
+#### `ForObject`
+
+Treats the first argument as an object, and instead of looking for a global function with the rest of the name, it looks for a *method* on that object, and calls it.
+
+#### <code>Properties</code>[<code>Of<i>&lt;n&gt;</i></code>]
+
+Treats the first *n* (1 by default) arguments as targets, and the rest as properties to assign to the targets, concatenated using the base name. For example:
+```lua
+SetVehicleProperties(vehicleid, {
+  Colours = {1, 2}
+  DirtLevel = 10
+})
+-- corresponds to
+SetVehicleColours(vehicleid, 1, 2)
+SetVehicleDirtLevel(vehicleid, 10)
+```
+```lua
+SetPedWeaponPropertiesOf2(ped, weapon, {
+  LiveryColor = {component, color},
+  TintIndex = 1
+})
+-- corresponds to
+SetPedWeaponLiveryColor(ped, weapon, component, color)
+SetPedWeaponTintIndex(ped, weapon, 1)
+```
 
 ### Combining suffixes
 
