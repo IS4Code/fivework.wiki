@@ -1,4 +1,4 @@
-In order for the server to know if a particular information changed, the `OnPlayerUpdate` callback can be used. However, since there are countless properties a player may update, it is necessary to register those that are important to the script.
+In order for the server to know if a particular information changed, the `OnPlayerUpdate` callback can be used. However, since there are countless properties a player may update, it is necessary to register those that are important to the script. All these functions are client-side, but may be called via the [[server‐client RPC]] mechanism (and are compatible with its naming scheme).
 
 ##### `FW_RegisterUpdate(fname, ...)`
 
@@ -44,3 +44,45 @@ Like `FW_RegisterUpdate`, but `key_length` specifies the length of the initial p
 
 The `key_length` parameter is specified only when registering the monitor. It is not necessary for other functions ‒ simply provide only the relevant number of arguments in `...`.
 
+### Groups
+
+Groups are a way to "stream" updates, by restricting them to script-defined conditions, for example a particular time of day or a specific map area. By default, all monitors are always active, but when restricted to a group, they are active only if that group is active. Groups are *not* a way to modify the identifier of the monitor, they only control where the monitor can be found. All monitors with the same key are shared across groups (in terms of the state and results).
+
+These functions have `Group` before `Update`, and the `group` parameter before `fname`. A group itself may be identified by any value, be it a number, string, or a table (compared by value) ‒ it is necessary to use `FW_SetUpdateGroupsFactory` first to provide the actual list of active groups.
+
+##### `FW_SetUpdateGroupsFactory(group_factory)`
+
+Sets the factory function to be used for determining what groups are considered "active". The function is treated as an iterator function, i.e. it may return the result of `pairs` or `ipairs`. The function itself may produce any number of groups. If there is only one active group at any time, it may be specified this way (assuming it is obtained from a custom `GetCurrentMapArea` function):
+
+```lua
+local function once(value, control)
+  if control ~= nil then return end
+  return value
+end
+
+FW_SetUpdateGroupsFactory(function()
+  return once, GetCurrentMapArea()
+end)
+```
+
+When groups are checked, both the current frame's active groups and the previous active groups are considered, i.e. when a player has just left a particular group, it is still checked once (in case the monitored function correlates with the group in some way).
+
+##### `FW_RegisterGroupUpdate(group, fname, ...)`
+
+Like `FW_RegisterUpdate`, but assigns the monitor only to a particular group. `group` may be a value or an iterator function, which can be used to register the update in multiple groups.
+
+##### `FW_UnregisterGroupUpdate(group, fname, ...)`
+
+Like `FW_UnregisterUpdate`, but removes the monitor only from a particular group. `group` may be a value or an iterator function, which can be used to unregister the update from multiple groups.
+
+##### `FW_IsGroupUpdateRegistered(group, fname, ...)`
+
+Like `FW_IsUpdateRegistered`, but checks the monitor's presence in a particular group only.
+
+##### `FW_SetGroupUpdateInterval(newinterval, group, fname, ...)`
+
+Like `FW_SetUpdateInterval`, but locates the monitor in a particular group. Since the monitor's actual state is shared across groups, this affects all monitors with the same key.
+
+##### `FW_GetGroupUpdateInterval(group, fname, ...)`
+
+Like `FW_GetUpdateInterval`, but locates the monitor in a particular group.
