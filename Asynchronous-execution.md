@@ -72,4 +72,4 @@ Executes `callback(...)` after the specified interval in milliseconds. This func
 
 ##### `FW_SetNewTimeoutScheduler(set_new)`
 
-Changes the implementation of `FW_SetTimeout` to either a new custom one, or using `Citizen.SetTimeout`, depending on the value of `set_new`. The custom scheduler does not do excessive allocations, and uses no additional CPU time for tasks that are not supposed to be run yet.
+Switches the implementation of `FW_SetTimeout`, `Sleep`, and similar functions between a new custom scheduler, and `Citizen.SetTimeout`, depending on the value of `set_new`. The custom scheduler does not do excessive allocations, and uses no additional CPU time for tasks that are not supposed to be run yet.
