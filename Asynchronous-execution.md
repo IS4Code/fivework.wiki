@@ -68,8 +68,8 @@ Configures the cleanup behaviour in `FW_Async`. This is the same as calling `col
 
 ##### `FW_SetTimeout(interval, callback, ...)`
 
-Executes `callback(...)` after the specified interval in milliseconds. This function may use either `Citizen.SetTimeout` or the custom implementation, depending on whether `FW_SetNewTimeoutScheduler` was called.
+Executes `callback(...)` after the specified interval in milliseconds. This function by default uses a custom scheduler, but may use `Citizen.SetTimeout` if `FW_SetNewTimeoutScheduler` was called.
 
 ##### `FW_SetNewTimeoutScheduler(set_new)`
 
-If `set_new` is true, uses a custom scheduler implementation for `FW_SetTimeout` and all framework calls that depend on it, including `Sleep`. The custom scheduler does not do excessive allocations, and uses no additional CPU time for tasks that are not supposed to be run yet. By default, `set_new` is false.
+Changes the implementation of `FW_SetTimeout` to either a new custom one, or using `Citizen.SetTimeout`, depending on the value of `set_new`. The custom scheduler does not do excessive allocations, and uses no additional CPU time for tasks that are not supposed to be run yet.
